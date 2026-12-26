@@ -30,8 +30,17 @@ def normalize_phones(series: pd.Series) -> pd.Series:
 
 def normalize_dates(series: pd.Series) -> pd.Series:
     """05.01.1990 / 1992/03/15 -> 1990-01-05 / 1992-03-15"""
-    parsed = pd.to_datetime(series, dayfirst=True, errors="coerce")
-    return parsed.dt.strftime("%Y-%m-%d")
+    def clean(val):
+        if pd.isna(val) or str(val).strip() == "":
+            return val
+        s = str(val).strip()
+        if re.match(r"^\d{4}[-/.]\d{1,2}[-/.]\d{1,2}$", s):
+            parsed = pd.to_datetime(s, yearfirst=True, errors="coerce")
+        else:
+            parsed = pd.to_datetime(s, dayfirst=True, errors="coerce")
+        return parsed.strftime("%Y-%m-%d") if pd.notna(parsed) else None
+
+    return series.apply(clean)
 
 
 def normalize_money(series: pd.Series) -> pd.Series:
