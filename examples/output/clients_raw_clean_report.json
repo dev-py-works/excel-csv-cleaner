@@ -1,0 +1,12 @@
+{
+  "rows_before": 6,
+  "rows_after": 3,
+  "dupes_removed": 2,
+  "empty_dropped": 1,
+  "normalized_columns": [
+    "name",
+    "phone",
+    "birth_date",
+    "last_order_sum"
+  ]
+}
