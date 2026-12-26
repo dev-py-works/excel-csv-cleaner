@@ -1,8 +1,6 @@
 import sys
 from pathlib import Path
 
-import pandas as pd
-
 sys.path.append(str(Path(__file__).resolve().parent.parent))
 
 from src.cleaner import remove_duplicates, strip_whitespace, drop_empty_rows
@@ -13,13 +11,14 @@ from src.normalizer import (
     normalize_money,
 )
 from src.reporter import build_report, save_report, print_report
+from src.io_utils import read_table, save_table
 
 
 def main():
     input_path = Path("examples/input/clients_raw.csv")
     output_path = Path("examples/output/clients_clean.csv")
 
-    df = pd.read_csv(input_path)
+    df = read_table(input_path)
     rows_before = len(df)
 
     df_no_empty = drop_empty_rows(df)
@@ -35,8 +34,7 @@ def main():
     df_final = remove_duplicates(df_clean)
     dupes_removed = len(df_clean) - len(df_final)
 
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    df_final.to_csv(output_path, index=False, encoding="utf-8-sig")
+    save_table(df_final, output_path)
 
     report = build_report(
         rows_before=rows_before,
