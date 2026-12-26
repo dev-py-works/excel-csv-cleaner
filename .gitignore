@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+data/
+*.xlsx
+*.csv
+!examples/**/*.xlsx
+!examples/**/*.csv
+report.json
+.env
